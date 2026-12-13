@@ -7,6 +7,10 @@
 - Measure cold compilation separately. When attention specializes on logical sequence length, use an unseen token count and verify a JIT cache miss. Changing the prompt text alone can reuse the program.
 - For decode comparisons, hold output length and token sequence fixed where possible. Report changes in accepted drafts, generated length and cache hits that affect end-to-end timing.
 
+## Keep evidence for a decision
+
+Keep raw captures separate from the summary. Record the revision, command, device configuration, inputs and timer boundaries with the result. Save the baseline and candidate summaries together. Check whether the comparison needs original images, prompts or traces before deleting them. A score alone cannot reproduce a comparison.
+
 ## Bound a capture
 
 - Estimate program count across warm-up and measurement. Start with one representative pass or replay. A signpost can select rows for analysis while the profiler still buffers the whole run.
