@@ -13,9 +13,12 @@
 - Check the record from a clean checkout. Never cite an ignored file, a private run directory or a temporary script as evidence. Commands may name outputs they create. Show how to regenerate inputs or identify a published source.
 - Add only the smallest supporting files needed to review a claim, compare individual cases or run a regression. Keep full logs, traces and caches out of Git. If an input cannot be shared or reproduced, state the limitation and narrow the claim.
 - Before cleanup, check for active jobs, unique inputs and outstanding comparisons. Remove obsolete, inexpensive, reproducible outputs, including those from earlier runs, when authorized by the workspace. Ask before removing anything costly, unique or unclear.
+- Check the device and inode of a raw CSV and its report copy before estimating savings. Hard links share storage until the last link and open handle are gone.
+- Recompute the reported metrics from the files you plan to keep. An operation summary cannot recover per-core events for a later timing investigation.
 
 ## Bound a capture
 
+- Use host-only tracing when host zones answer the question. Capture device events when you need device timing or per-core detail.
 - Estimate program count across warm-up and measurement. Start with one representative pass or replay. A signpost can select rows for analysis while the profiler still buffers the whole run.
 - Budget device profiler buffers alongside trace and model memory. Track combined host memory for the workload, capture helper and post-processing workers.
 - If headroom is small, shorten the capture or split contexts into separate runs. Keep expensive report generation and NoC simulation offline with bounded worker count and memory per worker.
