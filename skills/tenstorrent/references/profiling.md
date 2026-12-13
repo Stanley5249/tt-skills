@@ -32,9 +32,10 @@
 
 ## Read the timeline
 
-- Group by chip, trace ID and replay session. Measure replay span from the first kernel start to the last kernel end on that chip.
+- Group by chip, trace ID and replay session. State whether the interval uses firmware or kernel boundaries. For a kernel span, use the earliest kernel start and latest kernel end on that chip.
 - Exclude the first op's `OP TO OP LATENCY` from in-replay gaps. It includes the wait since the previous phase. Check subsequent gaps against device timestamps.
 - Separate host enqueue time, blocking waits and profiler reads. A long blocking `execute_trace` call includes device execution. A collective can include time waiting for its peer.
+- Check the device frequency used to convert cycles to time. If the chip runs below that frequency, the converted duration understates elapsed time.
 - Avoid adding nested host zones or overlapping chip times. Use per-chip raw cycles when coarse cross-chip clock alignment makes a small gap ambiguous.
 - Use ttsim to inspect operation order and layout. Host polling affects simulated gaps, so validate latency claims on the target hardware when authorized.
 - Rerun the candidate without profiling against the same baseline. Report run variation, quality and peak memory alongside speed. Stop when the remaining possible gain falls below the target.

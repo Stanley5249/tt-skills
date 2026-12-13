@@ -4,6 +4,7 @@ Follow [Contributing](CONTRIBUTING.md) for setup and commits.
 
 ## Writing
 
+- Add a term to the [glossary](skills/tenstorrent/references/glossary.md) only when its Tenstorrent meaning matters across projects. Cite the upstream definition or implementation. Keep report labels and local measurement conventions in the project that owns them.
 - Keep each skill usable when its directory is copied on its own. Link references directly from `SKILL.md` with relative paths.
 - Describe when to load the skill in the frontmatter.
 - Write one actionable rule per bullet. Keep each decision in one place.
