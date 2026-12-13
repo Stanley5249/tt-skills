@@ -1,13 +1,13 @@
 ---
 name: tenstorrent
-description: Use when bringing up, debugging, profiling or optimizing Tenstorrent TTNN or TT-Metal workloads, including custom kernels, model serving and multi-chip collectives.
+description: Use when bringing up, debugging, profiling or optimizing Tenstorrent TTNN or TT-Metal workloads, including Wormhole N300d troubleshooting, custom kernels, model serving and multi-chip collectives.
 ---
 
 # Tenstorrent
 
 Identify the target device, TT-Metal version and test command. Check that hardware use is authorized before opening a device.
 
-For CPU-only work, use saved traces, a CPU reference or a fake backend. On some builds, importing TTNN opens the driver and a host-side `ttnn.from_torch` conversion can initialize the cluster.
+For CPU-only work, use saved traces, a CPU reference or a fake backend. Emulate block floating point formats in the CPU reference. On some builds, importing TTNN opens the driver and a host-side `ttnn.from_torch` conversion can initialize the cluster.
 
 ## Before a device run
 
@@ -19,6 +19,7 @@ For CPU-only work, use saved traces, a CPU reference or a fake backend. On some 
 
 ## Task guides
 
+- [Wormhole N300d](references/wormhole.md) before choosing fabric links, checking telemetry or recovering from Ethernet timeouts.
 - [Device jobs and recovery](references/device.md) for server ownership, shutdown, timeouts and hangs.
 - [Kernels and collectives](references/kernels.md) for Watcher, circular buffers, L1 corruption and fabric transfers.
 - [Model and serving validation](references/validation.md) for accuracy, trace capture, request isolation and device OOM.
