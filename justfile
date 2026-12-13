@@ -1,19 +1,17 @@
 set default-list
 
-oxfmt := "oxfmt@0.82.0"
-
 # Format repository files
-fmt:
-    bunx {{ oxfmt }}
-    just --fmt
+fmt: _oxfmt _just-fmt
 
 # Check formatting, skill name and frontmatter
 [parallel]
-check: _check-format _validate
+check: (_oxfmt "--check") (_just-fmt "--check") _validate
 
-_check-format:
-    bunx {{ oxfmt }} --check
-    just --fmt --check
+_oxfmt *args:
+    bunx oxfmt@latest {{ args }}
+
+_just-fmt *args:
+    just --fmt {{ args }}
 
 _validate:
     uvx --from skills-ref==0.1.1 agentskills validate skills/tenstorrent
