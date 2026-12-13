@@ -16,5 +16,4 @@ Follow [Contributing](CONTRIBUTING.md) for setup and commits.
 - Open changed links from a standalone copy of the skill. All supporting files must stay inside that directory.
 - Check technical claims against the relevant TT-Metal source, documentation or a reproducible result. Flag assumptions that depend on a particular build or topology.
 - When the name or directory changes, run `bunx skills add ./skills --list` to verify discovery without installing anything.
-- After edits, review the changed prose with `unslop` when available.
 - Run `just check` after the final edit. It checks formatting and uses [skills-ref](https://pypi.org/project/skills-ref/) for the skill name and frontmatter.
