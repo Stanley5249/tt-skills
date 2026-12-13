@@ -9,7 +9,10 @@
 
 ## Keep evidence for a decision
 
-Keep raw captures separate from the summary. Record the revision, command, device configuration, inputs and timer boundaries with the result. Save the baseline and candidate summaries together. Check whether the comparison needs original images, prompts or traces before deleting them. A score alone cannot reproduce a comparison.
+- Write the decision in Markdown. Include the revision, commands, inputs, device configuration, timer boundaries, baseline, candidate results and limitations.
+- Check the record from a clean checkout. Never cite an ignored file, a private run directory or a temporary script as evidence. Commands may name outputs they create. Show how to regenerate inputs or identify a published source.
+- Add only the smallest supporting files needed to review a claim, compare individual cases or run a regression. Keep full logs, traces and caches out of Git. If an input cannot be shared or reproduced, state the limitation and narrow the claim.
+- Before cleanup, check for active jobs, unique inputs and outstanding comparisons. Remove obsolete, inexpensive, reproducible outputs, including those from earlier runs, when authorized by the workspace. Ask before removing anything costly, unique or unclear.
 
 ## Bound a capture
 
