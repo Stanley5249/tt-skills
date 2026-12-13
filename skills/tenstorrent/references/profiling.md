@@ -9,7 +9,9 @@
 
 ## Keep evidence for a decision
 
-- Write the decision in Markdown. Include the revision, commands, inputs, device configuration, timer boundaries, baseline, candidate results and limitations.
+- State the question and which result changed the decision. Keep failed attempts when they rule out an approach or explain a limit.
+- Record the revision, commands, inputs, device configuration and timer boundaries needed to repeat the comparison.
+- Report the baseline and candidate under comparable conditions. Include repeat counts and variation when they affect the conclusion. Label estimates and explain what the measurements cannot establish.
 - Check the record from a clean checkout. Never cite an ignored file, a private run directory or a temporary script as evidence. Commands may name outputs they create. Show how to regenerate inputs or identify a published source.
 - Add only the smallest supporting files needed to review a claim, compare individual cases or run a regression. Keep full logs, traces and caches out of Git. If an input cannot be shared or reproduced, state the limitation and narrow the claim.
 - Before cleanup, check for active jobs, unique inputs and outstanding comparisons. Remove obsolete, inexpensive, reproducible outputs, including those from earlier runs, when authorized by the workspace. Ask before removing anything costly, unique or unclear.
@@ -21,6 +23,8 @@
 - Use host-only tracing when host zones answer the question. Capture device events when you need device timing or per-core detail.
 - Estimate program count across warm-up and measurement. Start with one representative pass or replay. A signpost can select rows for analysis while the profiler still buffers the whole run.
 - Budget device profiler buffers alongside trace and model memory. Track combined host memory for the workload, capture helper and post-processing workers.
+- Monitor memory through the final profiler read and shutdown. A short sample of steady-state memory can miss the peak when the mesh closes.
+- For a long Tracy capture, estimate collector growth from a sample with the same event mix. Unique messages can consume more memory than repeated text.
 - If headroom is small, shorten the capture or split contexts into separate runs. Keep expensive report generation and NoC simulation offline with bounded worker count and memory per worker.
 - For offline analysis with unknown memory use, limit the job and its workers together with a memory budget or RSS watchdog. Keep the device owner outside that group so a limit cannot interrupt a device operation.
 - Check for missing markers, truncated buffers, missing chip rows and incomplete replays before interpreting timing. Narrow the capture when coverage fails.
