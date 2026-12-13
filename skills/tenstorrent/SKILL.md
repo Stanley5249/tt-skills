@@ -1,0 +1,25 @@
+---
+name: tenstorrent
+description: Use when bringing up, debugging, profiling or optimizing Tenstorrent TTNN or TT-Metal workloads, including custom kernels, model serving and multi-chip collectives.
+---
+
+# Tenstorrent
+
+Identify the target device, TT-Metal version and test command. Check that hardware use is authorized before opening a device.
+
+For CPU-only work, use saved traces, a CPU reference or a fake backend. On some builds, importing TTNN opens the driver and a host-side `ttnn.from_torch` conversion can initialize the cluster.
+
+## Before a device run
+
+- Confirm the intended checkout, model weights and kernel sources. A server can load a linked checkout while the shell is in a different worktree.
+- Check device ownership before starting a workload. A waiting server or a surviving engine can still hold the device.
+- Keep kernel sources fixed during a run. JIT compilation can read an edit after the process starts.
+- Give each attempt its own output directory. Save the revision, local changes, command, device configuration and logs before retrying.
+- Start with the smallest input that exercises the changed path. Compare with a reference before a sweep or a long serving run.
+
+## Task guides
+
+- [Device jobs and recovery](references/device.md) for server ownership, shutdown, timeouts and hangs.
+- [Kernels and collectives](references/kernels.md) for Watcher, circular buffers, L1 corruption and fabric transfers.
+- [Model and serving validation](references/validation.md) for accuracy, trace capture, request isolation and device OOM.
+- [Profiling and optimization](references/profiling.md) for experiment design, memory limits and interpreting Tracy traces or TT-Metal reports.
