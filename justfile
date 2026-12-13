@@ -8,7 +8,12 @@ fmt:
     just --fmt
 
 # Check formatting, skill name and frontmatter
-check:
+[parallel]
+check: _check-format _validate
+
+_check-format:
     bunx {{ oxfmt }} --check
     just --fmt --check
+
+_validate:
     uvx --from skills-ref==0.1.1 agentskills validate skills/tenstorrent
