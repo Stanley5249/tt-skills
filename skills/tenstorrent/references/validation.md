@@ -4,6 +4,8 @@
 
 - Check that each input has enough tokens for the prefill and the scored suffix. Match checkpoint, tokenizer, BOS, position IDs, masks and scoring range before interpreting KL divergence.
 - Compare teacher-forced logits on identical tokens before diagnosing free-running text. Inspect top candidates and their margin at the first mismatch.
+- When a refactor must preserve outputs, set `math_approx_mode` explicitly to the baseline value. On TTNN `0.83.0+conda.2`, `ttnn.WormholeComputeKernelConfig().math_approx_mode` is `True`, but `ttnn.ComputeConfigDescriptor().math_approx_mode` is `False`. Dropping an explicit `False` [increased KL for Qwen4 and Gemma 4](https://github.com/Stanley5249/tt-models/issues/9).
+- For a bit-exact comparison, check the saved logits byte for byte on identical inputs. Matching decoded tokens or passing a KL tolerance can hide changes in the logits.
 - Pair random inputs by sample or token. A warm-up that consumes the same random stream can silently change the comparison.
 - For image precision changes, pair prompts, seeds, sampler and steps. Check final images or paired preference scores when intermediate error saturates.
 - Test every supported dtype combination after fusion. Use representative weights to check that the full model still selects the expected outputs.
