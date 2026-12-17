@@ -14,6 +14,7 @@
 - Use a supported operation timeout such as `TT_METAL_OPERATION_TIMEOUT_SECONDS`. Leave time for compilation, profiler reads and cleanup before the outer job deadline. A shell timeout can kill the owner mid-operation.
 - On a stall, capture the last completed operation, input shape, cache state, server and client logs, and exit signal. Distinguish a slow first compile from a replay that stopped advancing.
 - After a device timeout, stop submitting work to that mesh. Follow the project's failure path. Synchronization and normal teardown can also hang on a wedged device.
+- Before resetting your own hung job, save the call stacks of its cores with `tt-triage`. If a chip behind Ethernet does not answer, device discovery fails for all chips. Set `discover_remote_devices` of `tt_umd.TopologyDiscoveryOptions` to `False` to inspect the local chip alone.
 - Check host process records before probing a busy device. A second TTNN job can block on the same device lock.
 - Before a reset, confirm authorization and check that no job holds any device in the reset scope. Record the trigger, action and result. An Ethernet timeout on the next initialization does not establish the original cause.
 - If a hang repeats, preserve the failing input and collect the first kernel fault before varying more parameters.

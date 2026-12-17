@@ -15,6 +15,8 @@
 - Trace circular buffer indices through wraparound. Balance reservations against pushes and production against consumption. Check that each contiguous request fits before the ring ends.
 - Match producer and consumer tile counts for partial blocks, inactive lanes and the final iteration. Check that every wait has a signal on those paths.
 - Recheck accumulator precision, unpack format and rounding after fusion. Matching the formula alone does not establish equivalent output.
+- Place a circular buffer only on cores that run a kernel of the program. On TTNN `0.83.0+conda.2`, a buffer on a core without kernels, with an index above all buffers on cores with kernels, writes past the end of a host table and can crash the process later.
+- Do not send data that a RISC-V core has just stored in L1 until a load of the last stored word returns it. A NoC read from another core can overtake the store.
 
 ## Cross-chip transfers
 

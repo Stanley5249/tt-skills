@@ -39,3 +39,12 @@
 - Avoid adding nested host zones or overlapping chip times. Use per-chip raw cycles when coarse cross-chip clock alignment makes a small gap ambiguous.
 - Use ttsim to inspect operation order and layout. Host polling affects simulated gaps, so validate latency claims on the target hardware when authorized.
 - Rerun the candidate without profiling against the same baseline. Report run variation, quality and peak memory alongside speed. Stop when the remaining possible gain falls below the target.
+
+## Find the limit of a program
+
+- Compare the bytes of a program with the bandwidth of its DRAM banks before tuning it. On Wormhole B0, GDDR6 has a peak of 288 GB/s per chip, and [a dataflow kernel that streams weights reached about 243 GB/s](https://github.com/Stanley5249/tt-models/blob/9f850489865815043e3e56ffa03a47c228874b0b/docs/experiments/2026-12-17-inkling2-decode.md#what-limits-a-step-now).
+- Keep about one bandwidth-delay product of reads in flight per bank. More reads add waiting time for every other reader of the bank without adding bandwidth. [Queuing 4 units ahead instead of 2](https://github.com/Stanley5249/tt-models/blob/9f850489865815043e3e56ffa03a47c228874b0b/docs/experiments/2026-12-17-inkling2-decode.md#the-time-of-a-step) slowed a step from 32.8 to 33.7 ms.
+- Before starting a read earlier, check that the bank is idle at that time and that no other program waits for it. Test the whole step, because the early read can delay [its neighbors](https://github.com/Stanley5249/tt-models/blob/9f850489865815043e3e56ffa03a47c228874b0b/docs/experiments/2026-12-17-inkling2-decode.md#what-did-not-help) more than it saves.
+- When the gap between two programs depends on their kernels, compare the size of their binaries with the kernel config ring in L1. If both do not fit, dispatch waits for the first program to end before it sends the second.
+- Estimate the cost of a change below 1% from many replays of the trace in a row, and alternate baseline and candidate. One wait on the host varies more than that.
+- For math on a few small tensors between steps, compare one host thread with the default thread pool. Waking the pool [can take longer than the math](https://github.com/Stanley5249/tt-models/blob/9f850489865815043e3e56ffa03a47c228874b0b/docs/experiments/2026-12-17-inkling2-decode.md#the-time-of-a-step).
