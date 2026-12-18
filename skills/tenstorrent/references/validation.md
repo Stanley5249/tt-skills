@@ -22,6 +22,17 @@
 - Propagate failed client exits and timeouts to the suite. When filtering benchmark output, preserve the workload's exit status with `pipefail` or filter the saved log afterward.
 - Keep known baseline failures visible and compare new discrepancies with the original failing inputs.
 
+## Locate a numerical difference
+
+- To see every op of a TTNN run, wrap `ttnn.decorators.FastOperation.__call__`. On TTNN `0.83.0+conda.2`, every op is a `FastOperation`, including `ttnn.generic_op`. Ops replayed from a trace never pass through it, so compare an eager step.
+- First check that two runs of the unchanged code give bit-equal op outputs. A comparison means nothing without that baseline.
+- Give each op the reference's input values before it runs, then compare its outputs. If the state was already different before the compared window, for example the KV cache after a prefill, the first op whose output differs is usually not the cause. In [one test](https://github.com/Stanley5249/tt-models/blob/dd353dc/docs/experiments/2026-12-18-kernel-tape.md#finding-the-op-that-differs), this naive first-difference rule named the wrong op for three of four planted faults. Feeding each op the reference inputs named the right op for all four.
+- Leave buffers from `ttnn.allocate_tensor_on_device` out of comparisons. They contain old memory until an op writes them.
+- To write values to each chip of a mesh tensor in place, convert each chip's values with `ttnn.from_torch`. Combine them with `ttnn.from_host_shards`, then call `ttnn.copy_host_to_device_tensor`. On TTNN `0.83.0+conda.2`, copying into the tensors from `ttnn.get_device_tensors` wrote the last chip's values to both chips.
+- Block-float values read back as float32 fit exactly in bfloat16. Writing them back to the device can change a few tiny values in a block, so use a small relative tolerance, such as 1e-6, instead of 0.
+- Do not round-trip a sharded `MemoryConfig` through `to_json` and `from_json`. On TTNN `0.83.0+conda.2`, `to_json` omits the shard shape of an ND-sharded config, and `from_json` on that output aborted the process. Save the buffer type, layout and shard spec fields yourself.
+- Time a single function by replaying a trace that contains only that call. In a [test with seven variants](https://github.com/Stanley5249/tt-models/blob/dd353dc/docs/experiments/2026-12-18-kernel-tape.md#does-replay-timing-predict-the-step), the change in isolated time correlated 0.78 with the change in full-step time. The two still disagreed by a factor of two for one variant. Confirm a gain in the full step.
+
 ## Speculative decoding
 
 - Report acceptance by draft position, as the share of drafts accepted when all earlier ones were. One average hides a drafter that fails from the second draft on.
