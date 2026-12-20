@@ -20,8 +20,8 @@ For CPU-only work, use saved traces, a CPU reference or a fake backend. Emulate 
 ## Task guides
 
 - [Tenstorrent terminology](references/glossary.md) for hardware, tensor storage and the difference between replaying commands and recording profiler events.
-- [Wormhole N300d](references/wormhole.md) before choosing fabric links, checking telemetry or recovering from Ethernet timeouts.
-- [Device jobs and recovery](references/device.md) for server ownership, shutdown, timeouts and hangs.
+- [Wormhole N300d](references/wormhole.md) for multicast workarounds, fabric links, telemetry and Ethernet timeouts.
+- [Device jobs and recovery](references/device.md) for server ownership, shutdown, dispatch timeouts and `tt-triage`.
 - [Kernels and collectives](references/kernels.md) for Watcher, circular buffers, L1 corruption and fabric transfers.
 - [Model and serving validation](references/validation.md) for accuracy, locating the op that changes numbers, trace capture, request isolation and device OOM.
 - [Profiling and optimization](references/profiling.md) for experiment design, memory limits and interpreting Tracy traces or TT-Metal reports.
