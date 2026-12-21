@@ -22,7 +22,7 @@ A **tile** is a two-dimensional block of tensor elements. The usual shape is 32 
 
 ## Recording commands and measuring execution
 
-[Metal Trace][trace] records a sequence of device commands for reuse. A **replay** submits that sequence again. A blocking `ttnn.execute_trace` call waits for completion, so its host duration can include dispatch and waiting.
+[Metal Trace][trace] records a sequence of device commands for reuse. A **trace ID** selects the saved sequence within the active sub-device manager. Each call to `ttnn.execute_trace` with that ID submits another **replay**. A blocking `ttnn.execute_trace` call waits for completion, so its host duration can include dispatch and waiting.
 
 A [Tracy capture][tracy] records profiling events for inspection. A **zone** is a named interval. A single capture can contain many Metal Trace replays, or none.
 
