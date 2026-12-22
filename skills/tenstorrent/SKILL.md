@@ -1,6 +1,6 @@
 ---
 name: tenstorrent
-description: Use when bringing up, debugging, profiling or optimizing Tenstorrent TTNN or TT-Metal workloads, including Wormhole N300d troubleshooting, custom kernels, model serving and multi-chip collectives.
+description: Use when bringing up, training, debugging, profiling or optimizing Tenstorrent TTNN or TT-Metal workloads, including Wormhole N300d troubleshooting, custom kernels, model serving and multi-chip collectives.
 ---
 
 # Tenstorrent
@@ -23,5 +23,5 @@ For CPU-only work, use saved traces, a CPU reference or a fake backend. Emulate 
 - [Wormhole N300d](references/wormhole.md) for multicast workarounds, fabric links, telemetry and Ethernet timeouts.
 - [Device jobs and recovery](references/device.md) for server ownership, shutdown, dispatch timeouts and `tt-triage`.
 - [Kernels and collectives](references/kernels.md) for Watcher, circular buffers, L1 corruption and fabric transfers.
-- [Model and serving validation](references/validation.md) for accuracy, locating the op that changes numbers, trace capture, request isolation and device OOM.
+- [Model and serving validation](references/validation.md) for accuracy, locating the op that changes numbers, checking a training step, trace capture, request isolation and device OOM.
 - [Profiling and optimization](references/profiling.md) for experiment design, memory limits and interpreting Tracy traces or TT-Metal reports.
