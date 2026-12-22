@@ -2,24 +2,17 @@
 
 ## Start and stop
 
-- Prefer a runner that tracks its server and workers. On Unix, a dedicated process session lets you identify the workers even if the launcher exits.
-- Start on a free port. Verify that the listener belongs to the new server before accepting a health response. A previous build can answer on the same port.
-- Signal only processes you started and verified. Inline `pkill -f` can match its own shell, even with a bracket pattern if another argument spells out the target. A `pgrep -f` wait can match itself too.
-- Use the server's documented graceful shutdown. When Python `vllm serve` owns the engine and a separate frontend owns the port, stopping only the listener can leave the engine holding the device.
-- On normal shutdown, drain queued operations and release tensors before closing the mesh.
-- Verify that the owned workers exited and the port and device are free. Stop the sequence if ownership is unclear or cleanup fails.
+- Check host process records before opening a device. A second TTNN job can block on the device lock.
+- Use the server's documented shutdown. When Python `vllm serve` owns the engine and a separate frontend owns the port, stopping only the listener leaves the engine holding the device.
+- Release tensors before closing the mesh.
 
 ## Timeouts and hangs
 
 - Use a supported operation timeout such as `TT_METAL_OPERATION_TIMEOUT_SECONDS`. Leave time for compilation, profiler reads and cleanup before the outer job deadline. A shell timeout can kill the owner mid-operation.
 - To change the timeout on an open mesh, use [`ttnn.device.SetOperationTimeoutSeconds(mesh, seconds)`](https://github.com/tenstorrent/tt-metal/blob/v0.83.0/ttnn/cpp/ttnn-nanobind/device.cpp#L487-L504) when the installed TTNN exposes it.
-- On a stall, capture the last completed operation, input shape, cache state, server and client logs, and exit signal. Distinguish a slow first compile from a replay that stopped advancing.
-- After a device timeout, stop submitting work to that mesh. Follow the project's failure path. Synchronization and normal teardown can also hang on a wedged device.
 - Put a time limit on a hung TTNN call from outside Python. Many calls keep Python's lock while they wait, so a watchdog thread in the same process never runs. Use `faulthandler.dump_traceback_later(seconds, exit=True)`, whose timer needs no lock, or kill the process from its parent.
-- Expect a program that waits for another one to hang the cleanup too. After an exception between two such programs, reading from their cores or closing the mesh may never return.
-- Check host process records before probing a busy device. A second TTNN job can block on the same device lock.
-- Before a reset, confirm authorization and check that no job holds any device in the reset scope. Record the trigger, action and result. An Ethernet timeout on the next initialization does not establish the original cause.
-- If a hang repeats, preserve the failing input and collect the first kernel fault before varying more parameters.
+- Expect cleanup to hang after a device timeout. Synchronizing, reading from the stuck cores or closing the mesh may never return.
+- Before a reset, check that no job holds any device in the reset scope.
 
 ## Capture a stalled device
 

@@ -5,23 +5,30 @@ description: Use when bringing up, training, debugging, profiling or optimizing 
 
 # Tenstorrent
 
-Identify the target device, TT-Metal version and test command. Check that hardware use is authorized before opening a device.
+This skill lists what surprises people on Tenstorrent devices. It leaves out general engineering practice. Find the symptom you have and read that guide. Do not work through the guides as checklists.
 
-For CPU-only work, use saved traces, a CPU reference or a fake backend. Emulate block floating point formats in the CPU reference. On some builds, importing TTNN opens the driver and a host-side `ttnn.from_torch` conversion can initialize the cluster.
+## Before you open a device
 
-## Before a device run
+- Check that you may use the device and that no other process holds it. An idle model server still holds it, and a second job waits for the lock.
+- Do not edit kernel sources while a job runs. Kernels compile when they are first used, so a running job can pick up the edit.
+- Check which checkout the job loads. A server can use a linked checkout while your shell is in another worktree.
+- Expect `import ttnn` to open the driver on some builds, and `ttnn.from_torch` to start the cluster even for a tensor on the host. For CPU-only work, use saved traces or a CPU reference.
 
-- Confirm the intended checkout, model weights and kernel sources. A server can load a linked checkout while the shell is in a different worktree.
-- Check device ownership before starting a workload. A waiting server or a surviving engine can still hold the device.
-- Keep kernel sources fixed during a run. JIT compilation can read an edit after the process starts.
-- Give each attempt its own output directory. Save the revision, local changes, command, device configuration and logs before retrying.
-- Start with the smallest input that exercises the changed path. Compare with a reference before a sweep or a long serving run.
+## Find the symptom
 
-## Task guides
+| What you see | What may be happening | Guide |
+| --- | --- | --- |
+| A new job waits and never starts | Another process holds the device | [Device jobs](references/device.md#start-and-stop) |
+| You stopped the server, but the device is busy | The engine is a separate process | [Device jobs](references/device.md#start-and-stop) |
+| A call hangs and your Python timeout never fires | The call keeps Python's lock | [Device jobs](references/device.md#timeouts-and-hangs) |
+| All-gather or all-reduce hangs on an N300d | It asked for two links | [Wormhole](references/wormhole.md#choose-a-collective-route) |
+| Power, clock or temperature is absurd | The telemetry is stale | [Wormhole](references/wormhole.md#diagnose-stale-device-state) |
+| An op works once, then hangs or returns wrong values | The cached program uses an old address, or buffers overlap | [Kernels](references/kernels.md#locate-a-hang) |
+| Eager output is right, but replay is wrong | A replay overwrote a program that was compiled later | [Validation](references/validation.md#trace-and-request-state) |
+| A refactor changed the logits | A default such as `math_approx_mode` changed | [Validation](references/validation.md#compare-outputs) |
+| Training loss is normal, but the gradients are off | LoFi shrinks the last layer's output | [Validation](references/validation.md#train-on-the-device) |
+| Allocation fails with free DRAM left | The free blocks are too small | [Validation](references/validation.md#device-capacity) |
+| The same code is slow again in a new folder | Every kernel compiles again | [Profiling](references/profiling.md#choose-the-experiment) |
+| A program you did not change got slower | It waits for the slower chip | [Profiling](references/profiling.md#find-the-limit-of-a-program) |
 
-- [Tenstorrent terminology](references/glossary.md) for hardware, tensor storage and the difference between replaying commands and recording profiler events.
-- [Wormhole N300d](references/wormhole.md) for multicast workarounds, fabric links, telemetry and Ethernet timeouts.
-- [Device jobs and recovery](references/device.md) for server ownership, shutdown, dispatch timeouts and `tt-triage`.
-- [Kernels and collectives](references/kernels.md) for Watcher, circular buffers, L1 corruption and fabric transfers.
-- [Model and serving validation](references/validation.md) for accuracy, locating the op that changes numbers, checking a training step, trace capture, request isolation and device OOM.
-- [Profiling and optimization](references/profiling.md) for experiment design, memory limits and interpreting Tracy traces or TT-Metal reports.
+Use the [glossary](references/glossary.md) for Tenstorrent terms.
