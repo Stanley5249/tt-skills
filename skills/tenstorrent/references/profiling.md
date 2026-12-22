@@ -9,7 +9,7 @@
 - For decode comparisons, hold output length and token sequence fixed where possible. Report changes in accepted drafts, generated length and cache hits that affect end-to-end timing.
 
 - Collect all ideas for a program or a step before the first run, and test them with one command that blocks until every verdict is known. Each turn of an agent costs time and tokens, and polling adds turns. With [one command for twelve changes](https://github.com/Stanley5249/tt-models/blob/e4053fc2c24aafe422e69b78fa139ed35404b284/docs/experiments/2026-12-18-agent-loop.md#blinded-test-judge-a-list-of-changes), agents needed 10 to 12 turns instead of 26 to 38.
-- Keep the mesh and the weights on the card between runs if the project has a tool for it, such as [tt-warm](https://github.com/Stanley5249/tt-models/blob/e4053fc2c24aafe422e69b78fa139ed35404b284/docs/tt-warm.md). Use a new process for start-up time, for a profiler and for the final numbers.
+- Keep the mesh and the weights on the card between runs if the project has a tool for it, such as [tt-warm](https://github.com/Stanley5249/tt-warm/blob/main/README.md). Use a fresh process for startup measurements and profilers. Confirm the gain in fresh processes without profiling.
 
 ## Keep evidence for a decision
 
