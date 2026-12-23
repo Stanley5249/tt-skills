@@ -2,7 +2,7 @@
 
 ## Choose a collective route
 
-- On a 1x2 mesh with the chips on axis 1, check `ttnn.get_num_links(mesh, 1)` in the authorized workload if the installed TTNN exposes it. If it returns 1, use `num_links=1`. Requesting two links in this configuration has hung both all-gather and all-reduce.
+- On a 1x2 mesh with the chips on axis 1, check `ttnn.get_num_links(mesh, 1)` if the installed TTNN exposes it. The number of physical ports can be higher. If the call returns 1, use `num_links=1`. Requesting two links in this configuration has hung both all-gather and all-reduce.
 - Check which routes carry dispatch traffic before adding a custom sender. A second physical Ethernet connection may already serve the remote chip.
 
 ## Investigate a multicast stall

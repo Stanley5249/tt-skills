@@ -27,13 +27,6 @@
 - Do not round-trip a sharded `MemoryConfig` through `to_json` and `from_json`. On TTNN `0.83.0+conda.2`, `to_json` omits the shard shape of an ND-sharded config, and `from_json` on that output aborted the process. Save the buffer type, layout and shard spec fields yourself.
 - Time a single function by replaying a trace that contains only that call. In a [test with seven variants](https://github.com/Stanley5249/tt-models/blob/dd353dc/docs/experiments/2026-12-18-kernel-tape.md#does-replay-timing-predict-the-step), the change in isolated time correlated 0.78 with the change in full-step time. The two still disagreed by a factor of two for one variant. Confirm a gain in the full step.
 
-## Speculative decoding
-
-- Report acceptance by draft position, as the share of drafts accepted when all earlier ones were. One average hides a drafter that fails from the second draft on.
-- Compare the drafter's probability of its drafts with the share that the target accepts. If the drafter claims much more, compare its distributions with a reference drafter at the same positions. Test the target separately by scoring the same tokens in a prefill pass.
-- If a later stage corrects the drafter's scores, check that its candidates contain the tokens that the correction favors. [Candidates from the uncorrected scores](https://github.com/Stanley5249/tt-models/blob/9f850489865815043e3e56ffa03a47c228874b0b/docs/experiments/2026-12-17-inkling2-decode.md#the-drafts-that-survive) covered only 64 to 84% of the corrected probability, and adding likely successors of the previous token raised output from 98 to 120 tokens per second.
-- Exercise every sampling path of the server, including log probabilities, penalties and structured output. They can read logits that greedy or on-device sampling never returns. Compare the width of those logits with the vocabulary size that the server expects.
-
 ## Device capacity
 
 - Check the largest contiguous allocation that must succeed. When total free DRAM looks sufficient but staging fails after mixed traffic, test reusing a buffer allocated at warm-up.

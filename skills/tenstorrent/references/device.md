@@ -2,7 +2,6 @@
 
 ## Start and stop
 
-- Check host process records before opening a device. A second TTNN job can block on the device lock.
 - Use the server's documented shutdown. When Python `vllm serve` owns the engine and a separate frontend owns the port, stopping only the listener leaves the engine holding the device.
 - Release tensors before closing the mesh.
 

@@ -18,5 +18,5 @@
 
 ## Cross-chip transfers
 
-- Check the configured fabric topology before trying a collective. Limit `num_links` to the links available on the target mesh axis. Physical port count alone can overstate that limit.
+- Before trying a collective, [check the links on the target mesh axis](wormhole.md#choose-a-collective-route).
 - Check whether a tiled all-gather needs a tile-aligned extent along the gather dimension. An unaligned extent can select a composite fallback whose cached semaphores occupy L1 needed by later kernels.

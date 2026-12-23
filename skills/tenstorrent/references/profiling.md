@@ -19,7 +19,7 @@
 - Exclude the first op's `OP TO OP LATENCY` from in-replay gaps. It includes the wait since the previous phase. Check subsequent gaps against device timestamps.
 - Separate host enqueue time, blocking waits and profiler reads. A long blocking `execute_trace` call includes device execution. A collective can include time waiting for its peer.
 - Check the device frequency used to convert cycles to time. If the chip runs below that frequency, the converted duration understates elapsed time.
-- Use ttsim to inspect operation order and layout. Host polling affects simulated gaps, so validate latency claims on the target hardware when authorized.
+- Use ttsim to inspect operation order and layout. Host polling affects simulated gaps, so validate latency claims on the target hardware.
 
 ## Find the limit of a program
 
