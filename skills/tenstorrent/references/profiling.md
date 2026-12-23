@@ -4,7 +4,7 @@
 
 - Measure cold compilation separately. When attention specializes on logical sequence length, use an unseen token count and verify a JIT cache miss. Changing the prompt text alone can reuse the program.
 - Expect a copied source tree to compile its kernels again, because TT-Metal names a built kernel after the path of its source. For one model, [a run from a new folder took 34 s instead of 10 s](https://github.com/Stanley5249/tt-models/blob/e4053fc2c24aafe422e69b78fa139ed35404b284/docs/experiments/2026-12-18-agent-loop.md#what-a-run-costs). Reuse one folder for variants, or pass kernels from a path that names their contents.
-- Keep the mesh and the weights on the card between runs if the project has a tool for it, such as [tt-warm](https://github.com/Stanley5249/tt-warm/blob/main/README.md). Use a fresh process for startup measurements and profilers. Confirm the gain in fresh processes without profiling.
+- Keep the mesh and the weights on the card between runs if the project has a tool for it, such as [tt-pilot](https://github.com/Stanley5249/tt-pilot/blob/main/README.md). Use a fresh process for startup measurements and profilers. Confirm the gain in fresh processes without profiling.
 
 ## Bound a capture
 
