@@ -18,6 +18,6 @@ Attach a CSV export with host and device events from the same run. Include the t
 
 > Use the tenstorrent skill to review this TTNN trace. Separate host waits from gaps between kernels. Use only the attached files.
 
-To investigate a result yourself, start with the [profiling guide](skills/tenstorrent/references/profiling.md) or [glossary](skills/tenstorrent/references/glossary.md).
+To investigate a result yourself, start with the [profiling guide](skills/tenstorrent/references/profiling.md) or the [glossary](skills/tenstorrent/references/glossary.md), which starts from tokens and ends at device traces.
 
 [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

@@ -31,4 +31,4 @@ This skill lists what surprises people on Tenstorrent devices. It leaves out gen
 | The same code is slow again in a new folder | Every kernel compiles again | [Profiling](references/profiling.md#choose-the-experiment) |
 | A program you did not change got slower | It waits for the slower chip | [Profiling](references/profiling.md#find-the-limit-of-a-program) |
 
-Use the [glossary](references/glossary.md) for Tenstorrent terms.
+Use the [glossary](references/glossary.md) for the words of inference, the hardware and profiling.
