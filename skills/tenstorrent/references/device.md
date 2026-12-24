@@ -17,7 +17,7 @@
 
 - Use `tt-triage` only when you can stop the workload. On Wormhole and Blackhole, [debug reads can halt cores][halts] and the tool deliberately leaves them halted. Even a passing check can prevent normal shutdown.
 - Set `TT_METAL_DISPATCH_TIMEOUT_COMMAND_TO_EXECUTE` alongside the operation timeout before initializing TT-Metal. The [timeout handler][handler] runs the command once while the owner is still alive. Quote paths for the shell and redirect output to a file so the test runner cannot hide it.
-- Check the dependencies in the installed triage package's `requirements.txt` before reproducing the hang.
+- `tt-triage` refuses other versions of its packages than those in the `requirements.txt` beside it. Run it with `uv run --no-project --with-requirements <triage>/requirements.txt`, or let [tt-pilot](https://github.com/Stanley5249/tt-pilot/blob/main/docs/usage.md#when-the-card-hangs) run it.
 - Save the waiting lines, buffer occupancy and semaphore values with `--run=dump_callstacks --run=dump_circular_buffers --run=dump_semaphores`. If you need NoC counters, put `--run=check_noc_status` last. TT-Metal v0.83.0 [runs explicit checks in order][order], and reading firmware counters can halt Ethernet cores that reach a remote chip.
 - Compare [hardware and firmware counts][counts] on the same core and NoC. A mismatch can reflect outstanding traffic, incorrect accounting or a stalled transfer. It cannot identify the missing packet on its own.
 - If remote discovery blocks the whole capture, retry with `tt_umd.TopologyDiscoveryOptions.discover_remote_devices` set to `False`. Label the result as local only.
