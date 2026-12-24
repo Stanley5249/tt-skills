@@ -2,6 +2,7 @@
 
 ## Locate a hang
 
+- Search the log for `critical` first. On Wormhole, NCRISC code must fit in 16 KB. On TTNN `0.83.0`, a larger kernel logs `TT_THROW: ... ncrisc.elf ... overflows region`, and then the op never returns. No exception or timeout follows, and no core hangs. Run a large data movement kernel on BRISC.
 - Reproduce with the failing dtype, layout, mesh and shape. Run the same operation twice, then alternate sizes in one process to expose cached-program and buffer reuse faults.
 - On builds with Watcher support, set `TT_METAL_WATCHER=1` before starting the reproducer. If the log omits the kernel name, enable warning output with `TT_LOGGER_LEVEL=Warning`. Save the first fault, core and address. Disable instrumentation before timing.
 - Check earlier writes when a cached operation fails. An attention buffer that overlaps cached halo data can cause a later convolution to hang on reuse.
